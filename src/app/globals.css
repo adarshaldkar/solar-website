@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --suncoast-navy: #113849;
+  --suncoast-ink: #233b48;
+  --suncoast-muted: #405460;
+  --suncoast-green: #086957;
+  --suncoast-green-hover: #065345;
+  --suncoast-sage: #e6f0ed;
+  --suncoast-sage-strong: #d7e6e2;
+  --suncoast-orange: #f29430;
+  --suncoast-coral: #ec522e;
+  --suncoast-border: #e4e7e9;
+  --suncoast-surface: #ffffff;
+  --suncoast-surface-alt: #f8faf9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--suncoast-surface);
+  color: var(--suncoast-ink);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

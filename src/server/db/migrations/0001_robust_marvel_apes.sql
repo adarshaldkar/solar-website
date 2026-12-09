@@ -1,0 +1,6 @@
+ALTER TABLE "site_visit_enquiries" ADD CONSTRAINT "chk_enquiries_idempotency_status" CHECK ("site_visit_enquiries"."idempotency_status" IN ('processing', 'completed'));--> statement-breakpoint
+ALTER TABLE "site_visit_enquiries" ADD CONSTRAINT "chk_enquiries_contact_type" CHECK ("site_visit_enquiries"."contact_type" IN ('phone', 'email'));--> statement-breakpoint
+ALTER TABLE "site_visit_enquiries" ADD CONSTRAINT "chk_enquiries_source_page" CHECK ("site_visit_enquiries"."source_page" IN ('residential', 'commercial'));--> statement-breakpoint
+ALTER TABLE "site_visit_enquiries" ADD CONSTRAINT "chk_enquiries_status" CHECK ("site_visit_enquiries"."status" IN ('new', 'contacted', 'scheduled', 'archived'));--> statement-breakpoint
+ALTER TABLE "site_visit_enquiries" ADD CONSTRAINT "chk_enquiries_notification_status" CHECK ("site_visit_enquiries"."notification_status" IN ('pending', 'sent', 'failed', 'skipped'));--> statement-breakpoint
+ALTER TABLE "site_visit_enquiries" ADD CONSTRAINT "chk_enquiries_visitor_name" CHECK (char_length(btrim("site_visit_enquiries"."visitor_name")) BETWEEN 2 AND 100);
