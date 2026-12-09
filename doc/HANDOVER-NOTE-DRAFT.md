@@ -21,6 +21,7 @@ Please find my Round 2 submission for the Goa rooftop solar website below.
 
 ### 2. Source & Setup
 - **Source Code:** https://github.com/adarshaldkar/solar-website
+- **Download source ZIP:** https://github.com/adarshaldkar/solar-website/archive/refs/heads/main.zip *(Use this link instead of attaching the ZIP to Gmail.)*
 - **Run & Deploy Instructions:**
   1. `npm install`
   2. Copy `.env.example` to `.env.local` and set the required environment variables (never committed).
