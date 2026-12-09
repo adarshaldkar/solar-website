@@ -49,7 +49,7 @@ Copy `.env.example` to `.env.local` and configure:
 |---|---|---|
 | `DATABASE_URL` | **Yes** | Neon **pooled** (`-pooler`) PostgreSQL URL used at runtime |
 | `DIRECT_URL` | **Yes** | Neon **direct** non-pooler PostgreSQL URL used by `drizzle-kit` migrations |
-| `NEXT_PUBLIC_SITE_URL` | **Yes** | Canonical base URL for SEO metadata, `sitemap.xml`, and `robots.txt` |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical base URL for SEO metadata, `sitemap.xml`, and `robots.txt`; Vercel's production/deployment host is used as a fallback |
 | `RATE_LIMIT_SALT` | **Required in production** | Random secret of at least 32 characters for SHA-256 IP hashing. Production health checks fail if it is missing or too short. |
 | `RESEND_API_KEY` | Optional | Resend API key for private test inbox notifications |
 | `ENQUIRY_NOTIFY_EMAIL` | Optional | Test destination email address you control |
