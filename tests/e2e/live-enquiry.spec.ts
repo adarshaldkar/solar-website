@@ -68,8 +68,70 @@ test("persists one dummy enquiry and deduplicates a real retry", async ({
   expect(inboxResponse.status()).toBe(200);
   const inbox = await inboxResponse.json();
   const matches = inbox.enquiries.filter(
-    (enquiry: { referenceCode: string }) =>
+    (enquiry: {
+      referenceCode: string;
+      propertyType: string;
+      contactMasked: string;
+      notificationStatus: string;
+    }) =>
       enquiry.referenceCode === result.referenceCode
   );
   expect(matches).toHaveLength(1);
+
+  const record = matches[0];
+  if (!record) {
+    throw new Error("The confirmed enquiry was not returned by the verification endpoint.");
+  }
+  const escapeHtml = (value: string) =>
+    value.replace(/[&<>"']/g, (character) => {
+      const entities: Record<string, string> = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      };
+      return entities[character] ?? character;
+    });
+
+  await page.setContent(`
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8" />
+        <title>Suncoast live enquiry delivery proof</title>
+        <style>
+          body { background: #f3f6f5; color: #173847; font: 16px Arial, sans-serif; margin: 0; padding: 48px; }
+          main { background: white; border: 1px solid #d8e2df; border-radius: 16px; margin: 0 auto; max-width: 720px; padding: 32px; }
+          h1 { font-size: 26px; margin: 0 0 8px; }
+          p { color: #52656d; line-height: 1.5; }
+          .status { color: #087451; font-weight: 700; }
+          dl { border-top: 1px solid #e3eae8; margin-top: 24px; }
+          dl div { border-bottom: 1px solid #e3eae8; display: flex; gap: 24px; padding: 14px 0; }
+          dt { color: #52656d; width: 180px; }
+          dd { font-weight: 600; margin: 0; }
+          small { color: #697980; display: block; margin-top: 24px; }
+        </style>
+      </head>
+      <body>
+        <main>
+          <h1>Live enquiry delivery verified</h1>
+          <p>Vercel preview: ${escapeHtml(process.env.PLAYWRIGHT_BASE_URL ?? "configured deployment")}</p>
+          <p class="status">POST accepted · retry deduplicated · one stored record verified</p>
+          <dl>
+            <div><dt>Reference</dt><dd>${escapeHtml(record.referenceCode)}</dd></div>
+            <div><dt>Property type</dt><dd>${escapeHtml(record.propertyType)}</dd></div>
+            <div><dt>Contact</dt><dd>${escapeHtml(record.contactMasked)}</dd></div>
+            <div><dt>Notification</dt><dd>${escapeHtml(record.notificationStatus)}</dd></div>
+            <div><dt>Matching stored rows</dt><dd>${matches.length}</dd></div>
+          </dl>
+          <small>Test enquiry only. Contact details are masked; no credentials or unmasked personal data are shown.</small>
+        </main>
+      </body>
+    </html>
+  `);
+  await page.screenshot({
+    path: "doc/proofs/live-enquiry-database-proof.png",
+    fullPage: true,
+  });
 });
